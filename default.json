@@ -1,0 +1,10 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Shared base: Renovate best practices, updates raised on weekends (Asia/Tokyo), and all minor and patch updates grouped into one pull request.",
+  "extends": [
+    "config:best-practices",
+    ":timezone(Asia/Tokyo)",
+    "schedule:weekends",
+    "group:allNonMajor"
+  ]
+}
