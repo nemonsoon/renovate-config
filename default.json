@@ -1,10 +1,25 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "description": "Shared base: Renovate best practices, updates raised on weekends (Asia/Tokyo), and all minor and patch updates grouped into one pull request.",
+  "description": "Shared base: Renovate best practices, updates raised and automerged on weekends (Asia/Tokyo), and all minor and patch updates grouped into one pull request.",
   "extends": [
     "config:best-practices",
     ":timezone(Asia/Tokyo)",
     "schedule:weekends",
     "group:allNonMajor"
+  ],
+  "automergeSchedule": ["* * * * 0,6"],
+  "platformAutomerge": false,
+  "packageRules": [
+    {
+      "description": "Automerge low-risk updates after every status check passes. Packages still on 0.x are excluded because a 0.x minor release may contain breaking changes.",
+      "matchUpdateTypes": ["minor", "patch", "pin", "pinDigest", "digest"],
+      "matchCurrentVersion": "!/^0\\./",
+      "automerge": true
+    },
+    {
+      "description": "Automerge weekly lock file maintenance after every status check passes.",
+      "matchUpdateTypes": ["lockFileMaintenance"],
+      "automerge": true
+    }
   ]
 }

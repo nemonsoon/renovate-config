@@ -1,28 +1,19 @@
 # renovate-config
 
-Shared [Renovate](https://docs.renovatebot.com/) presets for the repositories under `nemonsoon`.
+Shared [Renovate](https://docs.renovatebot.com/) preset for the repositories under `nemonsoon`.
 
-## Presets
+## What the preset does
 
-| Preset | File | What it does |
-| --- | --- | --- |
-| `github>nemonsoon/renovate-config` | `default.json` | Extends `config:best-practices`, raises updates on weekends in the Asia/Tokyo time zone, and groups all minor and patch updates into one pull request. Major updates open as separate pull requests. |
-| `github>nemonsoon/renovate-config:automerge` | `automerge.json` | Automerges minor and patch updates once every status check passes. Packages still on 0.x are excluded. |
+- Extends `config:best-practices`: waits until an npm package version is three days old, pins GitHub Actions to commit digests, pins devDependencies, and runs lock file maintenance weekly.
+- Raises updates and automerges them only on Saturdays and Sundays in the Asia/Tokyo time zone.
+- Groups all minor and patch updates into one pull request. Major updates open as separate pull requests and are merged by hand.
+- Automerges minor, patch, pin, digest, and lock file maintenance updates after every status check passes. Packages still on 0.x are excluded because a 0.x minor release may contain breaking changes.
 
-`config:best-practices` also waits until an npm package version is three days old, pins GitHub Actions to commit digests, pins devDependencies, and runs lock file maintenance weekly.
+`platformAutomerge` is off so that Renovate itself merges the pull request. Renovate then checks that every status check has passed and follows `automergeSchedule`, even when the repository has no branch protection rules.
+
+A repository without status checks never automerges. Its pull requests stay open until they are merged by hand.
 
 ## Usage
-
-Repositories whose default branch does not deploy anything:
-
-```json
-{
-  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["github>nemonsoon/renovate-config", "github>nemonsoon/renovate-config:automerge"]
-}
-```
-
-Repositories that deploy on every push to the default branch keep the base preset only, so each update is merged by hand:
 
 ```json
 {
@@ -30,5 +21,3 @@ Repositories that deploy on every push to the default branch keep the base prese
   "extends": ["github>nemonsoon/renovate-config"]
 }
 ```
-
-Renovate only automerges when status checks exist and pass. A repository without CI keeps its pull requests open.
