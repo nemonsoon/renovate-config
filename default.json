@@ -20,6 +20,12 @@
       "automerge": true
     },
     {
+      "description": "Keep Node.js and its type definitions on the runtime's major version. Types newer than the runtime let the type check pass code that uses features the runtime lacks. Raise the runtime by hand, then the types follow.",
+      "matchPackageNames": ["node", "@types/node"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
       "description": "Automerge weekly lock file maintenance after every status check passes.",
       "matchUpdateTypes": ["lockFileMaintenance"],
       "automerge": true
